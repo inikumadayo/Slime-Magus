@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Pip Focus / Fierce Face (Attack, Stone Form, Ground Slam) -->
+  <!-- Eyes -->
+  <ellipse cx="82" cy="120" rx="20" ry="22" fill="#171b2e"/>
+  <circle cx="76" cy="112" r="7" fill="#fff4a8"/>
+  <ellipse cx="174" cy="120" rx="20" ry="22" fill="#171b2e"/>
+  <circle cx="168" cy="112" r="7" fill="#fff4a8"/>
+  <!-- Determined Brows -->
+  <path d="M54 84 L106 104" stroke="#171b2e" stroke-width="11" stroke-linecap="round"/>
+  <path d="M202 84 L150 104" stroke="#171b2e" stroke-width="11" stroke-linecap="round"/>
+  <!-- Gritty Mouth -->
+  <path d="M102 162 Q128 150 154 162" stroke="#171b2e" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>

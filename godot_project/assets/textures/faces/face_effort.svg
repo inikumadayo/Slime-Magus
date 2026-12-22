@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Pip Effort Face (Carrying Crate / Bomb) -->
+  <ellipse cx="48" cy="150" rx="22" ry="12" fill="#ff748f" opacity="0.8"/>
+  <ellipse cx="208" cy="150" rx="22" ry="12" fill="#ff748f" opacity="0.8"/>
+  <!-- Squeezed > < Eyes -->
+  <path d="M58 96 L100 116 L58 136" stroke="#171b2e" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M198 96 L156 116 L198 136" stroke="#171b2e" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Squiggly Effort Mouth -->
+  <path d="M98 162 Q113 150 128 162 Q143 174 158 162" stroke="#171b2e" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>

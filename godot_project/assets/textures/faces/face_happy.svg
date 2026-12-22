@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Pip Happy / Victory Face -->
+  <ellipse cx="46" cy="144" rx="24" ry="13" fill="#ff7fa3" opacity="0.82"/>
+  <ellipse cx="210" cy="144" rx="24" ry="13" fill="#ff7fa3" opacity="0.82"/>
+  <!-- Joyful ^ ^ Eyes -->
+  <path d="M56 120 Q82 86 108 120" stroke="#171b2e" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M148 120 Q174 86 200 120" stroke="#171b2e" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <!-- Big Open Smile -->
+  <path d="M96 148 Q128 196 160 148 Z" fill="#ff6b7a" stroke="#171b2e" stroke-width="7" stroke-linejoin="round"/>
+</svg>

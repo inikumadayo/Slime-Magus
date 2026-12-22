@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Pip Normal / Cute Face -->
+  <!-- Rosy Cheeks -->
+  <ellipse cx="48" cy="148" rx="22" ry="12" fill="#ff7fa3" opacity="0.72"/>
+  <ellipse cx="208" cy="148" rx="22" ry="12" fill="#ff7fa3" opacity="0.72"/>
+  <!-- Left Eye -->
+  <ellipse cx="82" cy="112" rx="20" ry="28" fill="#171b2e"/>
+  <circle cx="75" cy="100" r="8" fill="#ffffff"/>
+  <circle cx="89" cy="122" r="4" fill="#ffffff"/>
+  <!-- Right Eye -->
+  <ellipse cx="174" cy="112" rx="20" ry="28" fill="#171b2e"/>
+  <circle cx="167" cy="100" r="8" fill="#ffffff"/>
+  <circle cx="181" cy="122" r="4" fill="#ffffff"/>
+  <!-- Cute Cat/Slime Smile -->
+  <path d="M104 152 Q116 168 128 154 Q140 168 152 152" stroke="#171b2e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

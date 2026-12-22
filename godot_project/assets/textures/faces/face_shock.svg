@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Pip Shock / Hit Face -->
+  <!-- Wide Shocked Eyes -->
+  <circle cx="80" cy="110" r="26" fill="#ffffff" stroke="#171b2e" stroke-width="8"/>
+  <circle cx="80" cy="110" r="9" fill="#171b2e"/>
+  <circle cx="176" cy="110" r="26" fill="#ffffff" stroke="#171b2e" stroke-width="8"/>
+  <circle cx="176" cy="110" r="9" fill="#171b2e"/>
+  <!-- Surprised Open Mouth -->
+  <ellipse cx="128" cy="168" rx="18" ry="22" fill="#ff6b7a" stroke="#171b2e" stroke-width="7"/>
+</svg>
