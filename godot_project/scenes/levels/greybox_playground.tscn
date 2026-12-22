@@ -1,0 +1,460 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/interactables/pickable_crate.gd" id="4_crate"]
+[ext_resource type="Script" path="res://scripts/interactables/floor_switch.gd" id="5_switch"]
+[ext_resource type="Script" path="res://scripts/interactables/sliding_door.gd" id="6_door"]
+[ext_resource type="Script" path="res://scripts/interactables/breakable_wall.gd" id="7_break"]
+[ext_resource type="Script" path="res://scripts/interactables/wind_updraft.gd" id="8_wind"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.24, 0.34, 0.56, 1)
+sky_horizon_color = Color(0.55, 0.65, 0.78, 1)
+ground_bottom_color = Color(0.18, 0.16, 0.22, 1)
+ground_horizon_color = Color(0.38, 0.42, 0.52, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.72, 0.85, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.74, 0.7, 0.62, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(28, 1, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(28, 1, 24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.38, 0.36, 0.44, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_long"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(29, 2.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_long"]
+size = Vector3(29, 2.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_side"]
+material = SubResource("StandardMaterial3D_wall")
+size = Vector3(1, 2.5, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_side"]
+size = Vector3(1, 2.5, 24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crate"]
+albedo_color = Color(0.76, 0.52, 0.26, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate"]
+material = SubResource("StandardMaterial3D_crate")
+size = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crate"]
+size = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_switch_normal"]
+albedo_color = Color(0.92, 0.55, 0.18, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_switch_heavy"]
+albedo_color = Color(0.55, 0.25, 0.8, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_switch"]
+material = SubResource("StandardMaterial3D_switch_normal")
+top_radius = 0.95
+bottom_radius = 1.05
+height = 0.14
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_switch"]
+height = 0.4
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+albedo_color = Color(0.28, 0.56, 0.62, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = SubResource("StandardMaterial3D_door")
+size = Vector3(3.2, 2.8, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(3.2, 2.8, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cracked"]
+albedo_color = Color(0.58, 0.34, 0.28, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_cracked"]
+material = SubResource("StandardMaterial3D_cracked")
+size = Vector3(2.2, 1.8, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cracked"]
+size = Vector3(2.2, 1.8, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bar"]
+albedo_color = Color(0.2, 0.22, 0.28, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bar"]
+material = SubResource("StandardMaterial3D_bar")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 2.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_grate"]
+size = Vector3(3.0, 2.4, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wind_base"]
+albedo_color = Color(0.45, 0.88, 0.96, 1)
+emission_enabled = true
+emission = Color(0.32, 0.78, 0.95, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wind_base"]
+material = SubResource("StandardMaterial3D_wind_base")
+top_radius = 1.3
+bottom_radius = 1.45
+height = 0.16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wind"]
+height = 4.8
+radius = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wind_particle"]
+transparency = 1
+albedo_color = Color(0.78, 0.96, 1, 0.7)
+emission_enabled = true
+emission = Color(0.65, 0.94, 1, 1)
+emission_energy_multiplier = 1.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_wind_particle"]
+material = SubResource("StandardMaterial3D_wind_particle")
+size = Vector3(0.08, 0.55, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_balcony"]
+albedo_color = Color(0.56, 0.68, 0.54, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_balcony"]
+material = SubResource("StandardMaterial3D_balcony")
+size = Vector3(6.5, 2.6, 5.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_balcony"]
+size = Vector3(6.5, 2.6, 5.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_divider"]
+albedo_color = Color(0.46, 0.44, 0.52, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="BoxMesh_divider"]
+material = SubResource("StandardMaterial3D_divider")
+size = Vector3(2.8, 2.4, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_divider"]
+size = Vector3(2.8, 2.4, 0.6)
+
+[node name="GreyboxPlayground" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 4)
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("2_cam")
+target_path = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+fov = 48.0
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+player_path = NodePath("../Player")
+
+[node name="ArenaGeometry" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="ArenaGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaGeometry/Floor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="WallNorth" type="StaticBody3D" parent="ArenaGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -12)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaGeometry/WallNorth"]
+mesh = SubResource("BoxMesh_wall_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallNorth"]
+shape = SubResource("BoxShape3D_wall_long")
+
+[node name="WallSouth" type="StaticBody3D" parent="ArenaGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 12)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaGeometry/WallSouth"]
+mesh = SubResource("BoxMesh_wall_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallSouth"]
+shape = SubResource("BoxShape3D_wall_long")
+
+[node name="WallWest" type="StaticBody3D" parent="ArenaGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.25, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaGeometry/WallWest"]
+mesh = SubResource("BoxMesh_wall_side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallWest"]
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="WallEast" type="StaticBody3D" parent="ArenaGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.25, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArenaGeometry/WallEast"]
+mesh = SubResource("BoxMesh_wall_side")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ArenaGeometry/WallEast"]
+shape = SubResource("BoxShape3D_wall_side")
+
+[node name="Station1_JellyCarry" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 2)
+
+[node name="Sign" type="Label3D" parent="Station1_JellyCarry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -2.5)
+billboard = 1
+text = "1. JELLY [1]
+Angkat [E] & Lempar Kotak ke Saklar Oranye"
+font_size = 38
+
+[node name="Crate1" type="RigidBody3D" parent="Station1_JellyCarry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.5, 1.2)
+collision_layer = 4
+collision_mask = 7
+mass = 2.0
+script = ExtResource("4_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station1_JellyCarry/Crate1"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station1_JellyCarry/Crate1"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="Crate2" type="RigidBody3D" parent="Station1_JellyCarry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.5, 1.8)
+collision_layer = 4
+collision_mask = 7
+mass = 2.0
+script = ExtResource("4_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station1_JellyCarry/Crate2"]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station1_JellyCarry/Crate2"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="NormalSwitch" type="Area3D" parent="Station1_JellyCarry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("5_switch")
+linked_door_path = NodePath("../DoorNormal")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="Station1_JellyCarry/NormalSwitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_switch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station1_JellyCarry/NormalSwitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("CylinderShape3D_switch")
+
+[node name="DoorNormal" type="AnimatableBody3D" parent="Station1_JellyCarry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("6_door")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station1_JellyCarry/DoorNormal"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station1_JellyCarry/DoorNormal"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Station2_StoneHeavy" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
+
+[node name="Sign" type="Label3D" parent="Station2_StoneHeavy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -2.5)
+billboard = 1
+text = "2. STONE [2]
+Ground Slam [Spasi] Batu Retak & Injak Saklar Ungu"
+font_size = 38
+
+[node name="BreakableBoulder" type="StaticBody3D" parent="Station2_StoneHeavy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.9, 1.4)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("7_break")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station2_StoneHeavy/BreakableBoulder"]
+mesh = SubResource("BoxMesh_cracked")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station2_StoneHeavy/BreakableBoulder"]
+shape = SubResource("BoxShape3D_cracked")
+
+[node name="HeavySwitch" type="Area3D" parent="Station2_StoneHeavy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -0.8)
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("5_switch")
+require_heavy = true
+stay_pressed = true
+linked_door_path = NodePath("../DoorHeavy")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="Station2_StoneHeavy/HeavySwitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_switch")
+surface_material_override/0 = SubResource("StandardMaterial3D_switch_heavy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station2_StoneHeavy/HeavySwitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("CylinderShape3D_switch")
+
+[node name="DoorHeavy" type="AnimatableBody3D" parent="Station2_StoneHeavy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3.5)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("6_door")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station2_StoneHeavy/DoorHeavy"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station2_StoneHeavy/DoorHeavy"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Station3_WispWind" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.5)
+
+[node name="SignGrate" type="Label3D" parent="Station3_WispWind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.0, 0.4)
+billboard = 1
+text = "3A. WISP [3]
+Menyelinap Lewat Jeruji Sempit"
+font_size = 36
+
+[node name="DividerLeft" type="StaticBody3D" parent="Station3_WispWind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 1.2, 0.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station3_WispWind/DividerLeft"]
+mesh = SubResource("BoxMesh_divider")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station3_WispWind/DividerLeft"]
+shape = SubResource("BoxShape3D_divider")
+
+[node name="DividerRight" type="StaticBody3D" parent="Station3_WispWind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.2, 0.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station3_WispWind/DividerRight"]
+mesh = SubResource("BoxMesh_divider")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station3_WispWind/DividerRight"]
+shape = SubResource("BoxShape3D_divider")
+
+[node name="NarrowGrate" type="StaticBody3D" parent="Station3_WispWind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.2, 0.5)
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station3_WispWind/NarrowGrate"]
+shape = SubResource("BoxShape3D_grate")
+
+[node name="Bar1" type="MeshInstance3D" parent="Station3_WispWind/NarrowGrate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="Bar2" type="MeshInstance3D" parent="Station3_WispWind/NarrowGrate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="Bar3" type="MeshInstance3D" parent="Station3_WispWind/NarrowGrate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="Bar4" type="MeshInstance3D" parent="Station3_WispWind/NarrowGrate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="SignWind" type="Label3D" parent="Station3_WispWind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4.2, -1.0)
+billboard = 1
+text = "3B. WISP [3]
+Terbang Naik di Arus Angin ke Balkon!"
+font_size = 36
+
+[node name="WindUpdraft" type="Area3D" parent="Station3_WispWind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 2.6)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("8_wind")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="Station3_WispWind/WindUpdraft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_wind_base")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station3_WispWind/WindUpdraft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+shape = SubResource("CylinderShape3D_wind")
+
+[node name="WindParticles" type="GPUParticles3D" parent="Station3_WispWind/WindUpdraft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+amount = 24
+lifetime = 0.85
+draw_pass_1 = SubResource("BoxMesh_wind_particle")
+
+[node name="HighBalcony" type="StaticBody3D" parent="Station3_WispWind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 1.3, -1.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Station3_WispWind/HighBalcony"]
+mesh = SubResource("BoxMesh_balcony")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Station3_WispWind/HighBalcony"]
+shape = SubResource("BoxShape3D_balcony")

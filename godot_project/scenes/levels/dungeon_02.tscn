@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/levels/dungeon_02_builder.gd" id="4_builder"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mist"]
+sky_top_color = Color(0.03, 0.06, 0.09, 1)
+sky_horizon_color = Color(0.08, 0.16, 0.18, 1)
+ground_bottom_color = Color(0.02, 0.04, 0.05, 1)
+ground_horizon_color = Color(0.06, 0.12, 0.14, 1)
+
+[sub_resource type="Sky" id="Sky_mist"]
+sky_material = SubResource("ProceduralSkyMaterial_mist")
+
+[sub_resource type="Environment" id="Environment_mist"]
+background_mode = 2
+sky = SubResource("Sky_mist")
+ambient_light_source = 2
+ambient_light_color = Color(0.15, 0.26, 0.27, 1)
+ambient_light_energy = 0.40
+tonemap_mode = 3
+tonemap_exposure = 1.06
+glow_enabled = true
+glow_intensity = 0.60
+glow_bloom = 0.24
+fog_enabled = true
+fog_light_color = Color(0.07, 0.15, 0.18, 1)
+fog_density = 0.022
+adjustment_enabled = true
+adjustment_brightness = 1.0
+adjustment_contrast = 1.08
+adjustment_saturation = 1.12
+
+[node name="Dungeon_02" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mist")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 30, -20)
+light_color = Color(0.55, 0.78, 0.92, 1)
+light_energy = 0.44
+shadow_enabled = true
+shadow_blur = 1.8
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 13.0)
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("2_cam")
+target_path = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+fov = 50.0
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+player_path = NodePath("../Player")
+
+[node name="Dungeon02Builder" type="Node3D" parent="."]
+script = ExtResource("4_builder")

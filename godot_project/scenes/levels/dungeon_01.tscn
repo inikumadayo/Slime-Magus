@@ -1,0 +1,827 @@
+[gd_scene load_steps=71 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/camera/follow_camera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/levels/dungeon_controller.gd" id="4_ctrl"]
+[ext_resource type="Script" path="res://scripts/interactables/pickable_crate.gd" id="5_crate"]
+[ext_resource type="Script" path="res://scripts/interactables/floor_switch.gd" id="6_switch"]
+[ext_resource type="Script" path="res://scripts/interactables/sliding_door.gd" id="7_door"]
+[ext_resource type="Script" path="res://scripts/interactables/breakable_wall.gd" id="8_break"]
+[ext_resource type="Script" path="res://scripts/interactables/wind_updraft.gd" id="9_wind"]
+[ext_resource type="Script" path="res://scripts/interactables/lever.gd" id="10_lever"]
+[ext_resource type="Script" path="res://scripts/interactables/magic_bomb.gd" id="11_bomb"]
+[ext_resource type="Script" path="res://scripts/enemies/dungeon_enemy.gd" id="12_enemy"]
+[ext_resource type="Script" path="res://scripts/interactables/boss_core.gd" id="13_boss"]
+[ext_resource type="Script" path="res://scripts/interactables/treasure_chest.gd" id="14_chest"]
+[ext_resource type="Script" path="res://scripts/levels/kaykit_dungeon_builder.gd" id="15_builder"]
+[ext_resource type="Script" path="res://scripts/interactables/fire_torch.gd" id="16_torch"]
+[ext_resource type="Script" path="res://scripts/interactables/fire_brazier.gd" id="17_brazier"]
+[ext_resource type="Script" path="res://scripts/interactables/timed_gate_switch.gd" id="18_timed"]
+[ext_resource type="Script" path="res://scripts/interactables/star_piece.gd" id="19_star"]
+[ext_resource type="Script" path="res://scripts/interactables/guide_npc.gd" id="20_npc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_spooky"]
+sky_top_color = Color(0.02, 0.02, 0.06, 1)
+sky_horizon_color = Color(0.06, 0.06, 0.13, 1)
+ground_bottom_color = Color(0.02, 0.02, 0.04, 1)
+ground_horizon_color = Color(0.05, 0.05, 0.1, 1)
+
+[sub_resource type="Sky" id="Sky_spooky"]
+sky_material = SubResource("ProceduralSkyMaterial_spooky")
+
+[sub_resource type="Environment" id="Environment_spooky"]
+background_mode = 2
+sky = SubResource("Sky_spooky")
+ambient_light_source = 2
+ambient_light_color = Color(0.13, 0.12, 0.26, 1)
+ambient_light_energy = 0.26
+tonemap_mode = 3
+tonemap_exposure = 1.08
+glow_enabled = true
+glow_intensity = 0.58
+glow_bloom = 0.24
+fog_enabled = true
+fog_light_color = Color(0.05, 0.06, 0.14, 1)
+fog_density = 0.02
+adjustment_enabled = true
+adjustment_brightness = 1.0
+adjustment_contrast = 1.08
+adjustment_saturation = 1.12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(4.0, 3.2, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_grate"]
+size = Vector3(2.8, 2.8, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iron"]
+albedo_color = Color(0.14, 0.15, 0.2, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bar"]
+material = SubResource("StandardMaterial3D_iron")
+top_radius = 0.075
+bottom_radius = 0.075
+height = 2.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wind_base"]
+albedo_color = Color(0.32, 0.85, 0.96, 1)
+emission_enabled = true
+emission = Color(0.24, 0.78, 0.98, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wind_base"]
+material = SubResource("StandardMaterial3D_wind_base")
+top_radius = 1.35
+bottom_radius = 1.5
+height = 0.12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wind"]
+height = 3.2
+radius = 1.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wind_particle"]
+transparency = 1
+albedo_color = Color(0.68, 0.96, 1, 0.78)
+emission_enabled = true
+emission = Color(0.52, 0.94, 1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_wind_particle"]
+material = SubResource("StandardMaterial3D_wind_particle")
+size = Vector3(0.08, 0.55, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lever_base"]
+albedo_color = Color(0.26, 0.24, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lever_base"]
+material = SubResource("StandardMaterial3D_lever_base")
+size = Vector3(0.7, 0.22, 0.7)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lever_stick"]
+material = SubResource("StandardMaterial3D_iron")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lever_gem"]
+albedo_color = Color(0.95, 0.3, 0.26, 1)
+emission_enabled = true
+emission = Color(0.95, 0.22, 0.18, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_lever_gem"]
+material = SubResource("StandardMaterial3D_lever_gem")
+radius = 0.16
+height = 0.32
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lever"]
+radius = 1.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cracked"]
+size = Vector3(1.5, 2.2, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cracked_wide"]
+size = Vector3(3.4, 2.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crate"]
+size = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_orb"]
+albedo_color = Color(1, 0.62, 0.14, 1)
+emission_enabled = true
+emission = Color(1, 0.48, 0.1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire_orb"]
+material = SubResource("StandardMaterial3D_fire_orb")
+radius = 0.34
+height = 0.68
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fire_orb"]
+radius = 0.36
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brazier_bowl"]
+albedo_color = Color(0.24, 0.22, 0.28, 1)
+metallic = 0.45
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_brazier_bowl"]
+material = SubResource("StandardMaterial3D_brazier_bowl")
+top_radius = 0.68
+bottom_radius = 0.42
+height = 0.78
+
+[sub_resource type="SphereMesh" id="SphereMesh_brazier_flame"]
+material = SubResource("StandardMaterial3D_fire_orb")
+radius = 0.36
+height = 0.72
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_brazier"]
+radius = 1.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_switch_normal"]
+albedo_color = Color(0.96, 0.54, 0.14, 1)
+emission_enabled = true
+emission = Color(0.88, 0.42, 0.1, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_switch_heavy"]
+albedo_color = Color(0.58, 0.24, 0.88, 1)
+emission_enabled = true
+emission = Color(0.52, 0.2, 0.85, 1)
+emission_energy_multiplier = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_switch_timed"]
+albedo_color = Color(0.22, 0.68, 0.96, 1)
+emission_enabled = true
+emission = Color(0.2, 0.65, 0.96, 1)
+emission_energy_multiplier = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_switch"]
+material = SubResource("StandardMaterial3D_switch_normal")
+top_radius = 1.0
+bottom_radius = 1.1
+height = 0.14
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_switch"]
+height = 0.45
+radius = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bomb"]
+albedo_color = Color(0.14, 0.14, 0.22, 1)
+emission_enabled = true
+emission = Color(1, 0.44, 0.14, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_bomb"]
+material = SubResource("StandardMaterial3D_bomb")
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bomb"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blast"]
+transparency = 1
+albedo_color = Color(1, 0.58, 0.2, 0.62)
+emission_enabled = true
+emission = Color(1, 0.42, 0.1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_blast"]
+material = SubResource("StandardMaterial3D_blast")
+radius = 1.0
+height = 2.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_imp"]
+radius = 0.48
+height = 1.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shield_dome"]
+transparency = 1
+albedo_color = Color(0.96, 0.72, 0.22, 0.36)
+emission_enabled = true
+emission = Color(0.94, 0.64, 0.14, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_guard_shield"]
+material = SubResource("StandardMaterial3D_shield_dome")
+radius = 1.18
+height = 2.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boss_core"]
+size = Vector3(1.9, 2.4, 1.9)
+
+[sub_resource type="SphereMesh" id="SphereMesh_boss_shield"]
+material = SubResource("StandardMaterial3D_shield_dome")
+radius = 1.95
+height = 3.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shockwave"]
+transparency = 1
+albedo_color = Color(1, 0.22, 0.22, 0.88)
+emission_enabled = true
+emission = Color(1, 0.2, 0.18, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_shockwave"]
+material = SubResource("StandardMaterial3D_shockwave")
+inner_radius = 0.84
+outer_radius = 1.0
+rings = 32
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crystal"]
+albedo_color = Color(0.42, 0.96, 1, 1)
+emission_enabled = true
+emission = Color(0.35, 0.92, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_crystal"]
+material = SubResource("StandardMaterial3D_crystal")
+radius = 0.32
+height = 0.85
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_chest"]
+radius = 1.55
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_star"]
+radius = 0.85
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_npc"]
+radius = 1.65
+
+[node name="Dungeon_01" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_spooky")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 28, -45)
+light_color = Color(0.44, 0.54, 0.88, 1)
+light_energy = 0.28
+shadow_enabled = true
+shadow_blur = 1.8
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 29.0)
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("2_cam")
+target_path = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+fov = 50.0
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+player_path = NodePath("../Player")
+
+[node name="DungeonController" type="Node" parent="."]
+script = ExtResource("4_ctrl")
+player_path = NodePath("../Player")
+hud_path = NodePath("../HUD")
+zone4_door_path = NodePath("../DungeonShell/Door_4to5")
+boss_core_path = NodePath("../Zone5_BossAltar/BossCore")
+treasure_chest_path = NodePath("../Zone5_BossAltar/TreasureChest")
+
+[node name="KayKitDungeonBuilder" type="Node3D" parent="."]
+script = ExtResource("15_builder")
+
+[node name="DungeonShell" type="Node3D" parent="."]
+
+[node name="Door_1to2" type="AnimatableBody3D" parent="DungeonShell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -14.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("7_door")
+cutscene_title = "GERBANG MENUJU KRIPTA TERBUKA!"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonShell/Door_1to2"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Door_2to3" type="AnimatableBody3D" parent="DungeonShell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -42.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("7_door")
+required_switches = 4
+stay_open_once_unlocked = true
+cutscene_title = "GERBANG LORONG PACU WAKTU TERBUKA!"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonShell/Door_2to3"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Door_3to4" type="AnimatableBody3D" parent="DungeonShell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -68.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("7_door")
+stay_open_once_unlocked = false
+play_open_cutscene = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonShell/Door_3to4"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Door_4to5" type="AnimatableBody3D" parent="DungeonShell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -90.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("7_door")
+cutscene_title = "TANGGA ALTAR ARCHMAGE TERBUKA!"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonShell/Door_4to5"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Zone0_PrologueVillage" type="Node3D" parent="."]
+
+[node name="MasterGlim" type="Area3D" parent="Zone0_PrologueVillage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 22.5)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("20_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone0_PrologueVillage/MasterGlim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("SphereShape3D_npc")
+
+[node name="Zone1_WindRuins" type="Node3D" parent="."]
+
+[node name="NarrowGrate_Z1" type="StaticBody3D" parent="Zone1_WindRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.4, -2.0)
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone1_WindRuins/NarrowGrate_Z1"]
+shape = SubResource("BoxShape3D_grate")
+
+[node name="Bar1" type="MeshInstance3D" parent="Zone1_WindRuins/NarrowGrate_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="Bar2" type="MeshInstance3D" parent="Zone1_WindRuins/NarrowGrate_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="Bar3" type="MeshInstance3D" parent="Zone1_WindRuins/NarrowGrate_Z1"]
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="Bar4" type="MeshInstance3D" parent="Zone1_WindRuins/NarrowGrate_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="Bar5" type="MeshInstance3D" parent="Zone1_WindRuins/NarrowGrate_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0)
+mesh = SubResource("CylinderMesh_bar")
+
+[node name="WindUpdraft_Z1" type="Area3D" parent="Zone1_WindRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0, -7.8)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("9_wind")
+lift_speed = 8.6
+column_radius = 1.55
+max_lift_height = 2.68
+
+[node name="BaseMesh" type="MeshInstance3D" parent="Zone1_WindRuins/WindUpdraft_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_wind_base")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone1_WindRuins/WindUpdraft_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_wind")
+
+[node name="WindParticles" type="GPUParticles3D" parent="Zone1_WindRuins/WindUpdraft_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+amount = 28
+lifetime = 0.72
+draw_pass_1 = SubResource("BoxMesh_wind_particle")
+
+[node name="Lever_Z1" type="Area3D" parent="Zone1_WindRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.4, -7.8)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("10_lever")
+linked_door_path = NodePath("../../DungeonShell/Door_1to2")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="Zone1_WindRuins/Lever_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("BoxMesh_lever_base")
+
+[node name="HandlePivot" type="Node3D" parent="Zone1_WindRuins/Lever_Z1"]
+transform = Transform3D(0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="StickMesh" type="MeshInstance3D" parent="Zone1_WindRuins/Lever_Z1/HandlePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_lever_stick")
+
+[node name="GemMesh" type="MeshInstance3D" parent="Zone1_WindRuins/Lever_Z1/HandlePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+mesh = SubResource("SphereMesh_lever_gem")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone1_WindRuins/Lever_Z1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_lever")
+
+[node name="StarPiece_Z1" type="Area3D" parent="Zone1_WindRuins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 3.15, -7.8)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("19_star")
+star_title = "Star Piece Balkon"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone1_WindRuins/StarPiece_Z1"]
+shape = SubResource("SphereShape3D_star")
+
+[node name="Zone2_CryptPuzzle" type="Node3D" parent="."]
+
+[node name="BreakableBoulder_Z2" type="StaticBody3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1.1, -25.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("8_break")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zone2_CryptPuzzle/BreakableBoulder_Z2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/BreakableBoulder_Z2"]
+shape = SubResource("BoxShape3D_cracked")
+
+[node name="Crate_Z2" type="RigidBody3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, 0.5, -25.0)
+collision_layer = 4
+collision_mask = 7
+mass = 2.0
+script = ExtResource("5_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zone2_CryptPuzzle/Crate_Z2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/Crate_Z2"]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="FireTorch_Z2" type="RigidBody3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0.45, -25.0)
+collision_layer = 4
+collision_mask = 7
+mass = 1.2
+script = ExtResource("16_torch")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zone2_CryptPuzzle/FireTorch_Z2"]
+mesh = SubResource("SphereMesh_fire_orb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/FireTorch_Z2"]
+shape = SubResource("SphereShape3D_fire_orb")
+
+[node name="FireLight" type="OmniLight3D" parent="Zone2_CryptPuzzle/FireTorch_Z2"]
+light_color = Color(1, 0.58, 0.16, 1)
+light_energy = 2.0
+omni_range = 6.0
+
+[node name="Brazier_Z2_Left" type="Area3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.6, -38.2)
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("17_brazier")
+linked_door_path = NodePath("../../DungeonShell/Door_2to3")
+
+[node name="BowlMesh" type="MeshInstance3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+mesh = SubResource("CylinderMesh_brazier_bowl")
+
+[node name="FlameMesh" type="MeshInstance3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Left"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("SphereMesh_brazier_flame")
+
+[node name="FlameLight" type="OmniLight3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Left"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(1, 0.56, 0.14, 1)
+light_energy = 2.8
+omni_range = 8.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_brazier")
+
+[node name="Brazier_Z2_Right" type="Area3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.6, -38.2)
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("17_brazier")
+linked_door_path = NodePath("../../DungeonShell/Door_2to3")
+
+[node name="BowlMesh" type="MeshInstance3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+mesh = SubResource("CylinderMesh_brazier_bowl")
+
+[node name="FlameMesh" type="MeshInstance3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Right"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("SphereMesh_brazier_flame")
+
+[node name="FlameLight" type="OmniLight3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Right"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(1, 0.56, 0.14, 1)
+light_energy = 2.8
+omni_range = 8.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/Brazier_Z2_Right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_brazier")
+
+[node name="NormalSwitch_Z2" type="Area3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.6, -38.2)
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("6_switch")
+linked_door_path = NodePath("../../DungeonShell/Door_2to3")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="Zone2_CryptPuzzle/NormalSwitch_Z2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_switch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/NormalSwitch_Z2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("CylinderShape3D_switch")
+
+[node name="HeavySwitch_Z2" type="Area3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.6, -38.2)
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("6_switch")
+require_heavy = true
+linked_door_path = NodePath("../../DungeonShell/Door_2to3")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="Zone2_CryptPuzzle/HeavySwitch_Z2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_switch")
+surface_material_override/0 = SubResource("StandardMaterial3D_switch_heavy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/HeavySwitch_Z2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("CylinderShape3D_switch")
+
+[node name="StarPiece_Z2" type="Area3D" parent="Zone2_CryptPuzzle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0.85, -29.8)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("19_star")
+star_title = "Star Piece Kripta Timur"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone2_CryptPuzzle/StarPiece_Z2"]
+shape = SubResource("SphereShape3D_star")
+
+[node name="Zone3_TimedGauntlet" type="Node3D" parent="."]
+
+[node name="TimedSwitch_Z3" type="Area3D" parent="Zone3_TimedGauntlet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -49.2)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("18_timed")
+linked_door_path = NodePath("../../DungeonShell/Door_3to4")
+open_duration = 6.5
+
+[node name="PlateMesh" type="MeshInstance3D" parent="Zone3_TimedGauntlet/TimedSwitch_Z3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_switch")
+surface_material_override/0 = SubResource("StandardMaterial3D_switch_timed")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone3_TimedGauntlet/TimedSwitch_Z3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("CylinderShape3D_switch")
+
+[node name="TimerLabel" type="Label3D" parent="Zone3_TimedGauntlet/TimedSwitch_Z3"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+billboard = 1
+modulate = Color(0.45, 0.96, 1, 1)
+text = "6.5s"
+font_size = 44
+
+[node name="BreakableBoulder_Z3" type="StaticBody3D" parent="Zone3_TimedGauntlet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -58.0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("8_break")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Zone3_TimedGauntlet/BreakableBoulder_Z3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone3_TimedGauntlet/BreakableBoulder_Z3"]
+shape = SubResource("BoxShape3D_cracked_wide")
+
+[node name="Zone4_GuardArena" type="Node3D" parent="."]
+
+[node name="ImpTarget_Left" type="CharacterBody3D" parent="Zone4_GuardArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.35, -77.5)
+collision_layer = 16
+collision_mask = 19
+script = ExtResource("12_enemy")
+
+[node name="VisualRoot" type="Node3D" parent="Zone4_GuardArena/ImpTarget_Left"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Zone4_GuardArena/ImpTarget_Left/VisualRoot"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone4_GuardArena/ImpTarget_Left"]
+shape = SubResource("CapsuleShape3D_imp")
+
+[node name="StatusLabel" type="Label3D" parent="Zone4_GuardArena/ImpTarget_Left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+billboard = 1
+text = "3/3"
+font_size = 28
+
+[node name="ImpTarget_Right" type="CharacterBody3D" parent="Zone4_GuardArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 1.35, -77.5)
+collision_layer = 16
+collision_mask = 19
+script = ExtResource("12_enemy")
+
+[node name="VisualRoot" type="Node3D" parent="Zone4_GuardArena/ImpTarget_Right"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Zone4_GuardArena/ImpTarget_Right/VisualRoot"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone4_GuardArena/ImpTarget_Right"]
+shape = SubResource("CapsuleShape3D_imp")
+
+[node name="StatusLabel" type="Label3D" parent="Zone4_GuardArena/ImpTarget_Right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+billboard = 1
+text = "3/3"
+font_size = 28
+
+[node name="ImpTarget_Back" type="CharacterBody3D" parent="Zone4_GuardArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -86.2)
+collision_layer = 16
+collision_mask = 19
+script = ExtResource("12_enemy")
+
+[node name="VisualRoot" type="Node3D" parent="Zone4_GuardArena/ImpTarget_Back"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Zone4_GuardArena/ImpTarget_Back/VisualRoot"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone4_GuardArena/ImpTarget_Back"]
+shape = SubResource("CapsuleShape3D_imp")
+
+[node name="StatusLabel" type="Label3D" parent="Zone4_GuardArena/ImpTarget_Back"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+billboard = 1
+text = "3/3"
+font_size = 28
+
+[node name="ShieldGuard_Center" type="CharacterBody3D" parent="Zone4_GuardArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -81.0)
+collision_layer = 16
+collision_mask = 19
+script = ExtResource("12_enemy")
+enemy_type = 1
+max_hp = 3
+has_shield = true
+
+[node name="VisualRoot" type="Node3D" parent="Zone4_GuardArena/ShieldGuard_Center"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Zone4_GuardArena/ShieldGuard_Center/VisualRoot"]
+
+[node name="ShieldMesh" type="MeshInstance3D" parent="Zone4_GuardArena/ShieldGuard_Center/VisualRoot"]
+mesh = SubResource("SphereMesh_guard_shield")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone4_GuardArena/ShieldGuard_Center"]
+shape = SubResource("CapsuleShape3D_imp")
+
+[node name="StatusLabel" type="Label3D" parent="Zone4_GuardArena/ShieldGuard_Center"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+billboard = 1
+text = "PERISAI"
+font_size = 28
+
+[node name="MagicBomb_Z4" type="RigidBody3D" parent="Zone4_GuardArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 1.05, -72.0)
+collision_layer = 4
+collision_mask = 7
+mass = 1.5
+script = ExtResource("11_bomb")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Zone4_GuardArena/MagicBomb_Z4"]
+mesh = SubResource("SphereMesh_bomb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone4_GuardArena/MagicBomb_Z4"]
+shape = SubResource("SphereShape3D_bomb")
+
+[node name="BlastSphere" type="MeshInstance3D" parent="Zone4_GuardArena/MagicBomb_Z4"]
+visible = false
+mesh = SubResource("SphereMesh_blast")
+
+[node name="StarPiece_Z4" type="Area3D" parent="Zone4_GuardArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 1.45, -86.5)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("19_star")
+star_title = "Star Piece Arena Penjaga"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone4_GuardArena/StarPiece_Z4"]
+shape = SubResource("SphereShape3D_star")
+
+[node name="Zone5_BossAltar" type="Node3D" parent="."]
+
+[node name="BossCore" type="StaticBody3D" parent="Zone5_BossAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -106.0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("13_boss")
+
+[node name="CoreMesh" type="MeshInstance3D" parent="Zone5_BossAltar/BossCore"]
+
+[node name="ShieldDome" type="MeshInstance3D" parent="Zone5_BossAltar/BossCore"]
+mesh = SubResource("SphereMesh_boss_shield")
+
+[node name="ShockwaveRing" type="MeshInstance3D" parent="Zone5_BossAltar/BossCore"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.08, 0)
+mesh = SubResource("TorusMesh_shockwave")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone5_BossAltar/BossCore"]
+shape = SubResource("BoxShape3D_boss_core")
+
+[node name="PhaseLabel" type="Label3D" parent="Zone5_BossAltar/BossCore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+text = "FASE 1"
+font_size = 30
+
+[node name="MagicBomb_BossWest" type="RigidBody3D" parent="Zone5_BossAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 2.65, -102.5)
+collision_layer = 4
+collision_mask = 7
+mass = 1.5
+script = ExtResource("11_bomb")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Zone5_BossAltar/MagicBomb_BossWest"]
+mesh = SubResource("SphereMesh_bomb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone5_BossAltar/MagicBomb_BossWest"]
+shape = SubResource("SphereShape3D_bomb")
+
+[node name="BlastSphere" type="MeshInstance3D" parent="Zone5_BossAltar/MagicBomb_BossWest"]
+visible = false
+mesh = SubResource("SphereMesh_blast")
+
+[node name="MagicBomb_BossEast" type="RigidBody3D" parent="Zone5_BossAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.65, -102.5)
+collision_layer = 4
+collision_mask = 7
+mass = 1.5
+script = ExtResource("11_bomb")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Zone5_BossAltar/MagicBomb_BossEast"]
+mesh = SubResource("SphereMesh_bomb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone5_BossAltar/MagicBomb_BossEast"]
+shape = SubResource("SphereShape3D_bomb")
+
+[node name="BlastSphere" type="MeshInstance3D" parent="Zone5_BossAltar/MagicBomb_BossEast"]
+visible = false
+mesh = SubResource("SphereMesh_blast")
+
+[node name="TreasureChest" type="Area3D" parent="Zone5_BossAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -113.8)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("14_chest")
+
+[node name="LidPivot" type="Node3D" parent="Zone5_BossAltar/TreasureChest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -0.55)
+
+[node name="CrystalMesh" type="MeshInstance3D" parent="Zone5_BossAltar/TreasureChest"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("SphereMesh_crystal")
+
+[node name="LockAura" type="MeshInstance3D" parent="Zone5_BossAltar/TreasureChest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("SphereMesh_guard_shield")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone5_BossAltar/TreasureChest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_chest")

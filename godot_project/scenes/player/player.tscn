@@ -1,0 +1,482 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/player/face_controller.gd" id="2_face"]
+[ext_resource type="Shader" path="res://assets/shaders/toon_surface.gdshader" id="3_toon"]
+[ext_resource type="Shader" path="res://assets/shaders/toon_outline.gdshader" id="4_outline"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.45
+height = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gap"]
+radius = 0.44
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 0.88
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+render_priority = 0
+shader = ExtResource("4_outline")
+shader_parameter/outline_color = Color(0.11, 0.09, 0.17, 1)
+shader_parameter/outline_width = 0.028
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jelly"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_outline")
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.24, 0.88, 0.84, 1)
+shader_parameter/rim_color = Color(0.78, 1, 0.98, 1)
+shader_parameter/rim_strength = 0.65
+shader_parameter/rim_power = 2.8
+shader_parameter/emission_color = Color(0.1, 0.45, 0.5, 1)
+shader_parameter/emission_strength = 0.18
+shader_parameter/roughness_value = 0.22
+
+[sub_resource type="SphereMesh" id="SphereMesh_jelly"]
+material = SubResource("ShaderMaterial_jelly")
+radius = 0.49
+height = 0.82
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_arm"]
+material = SubResource("ShaderMaterial_jelly")
+radius = 0.13
+height = 0.28
+radial_segments = 14
+rings = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_outline")
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.55, 0.34, 0.18, 1)
+shader_parameter/rim_color = Color(0.95, 0.8, 0.55, 1)
+shader_parameter/rim_strength = 0.25
+shader_parameter/rim_power = 3.5
+shader_parameter/emission_color = Color(0, 0, 0, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/roughness_value = 0.72
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wand_stick"]
+material = SubResource("ShaderMaterial_wood")
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.78
+radial_segments = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wand_orb"]
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.45, 0.96, 1, 1)
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_strength = 0.8
+shader_parameter/rim_power = 2.0
+shader_parameter/emission_color = Color(0.35, 0.92, 1, 1)
+shader_parameter/emission_strength = 1.6
+shader_parameter/roughness_value = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_wand_orb"]
+material = SubResource("ShaderMaterial_wand_orb")
+radius = 0.11
+height = 0.22
+radial_segments = 14
+rings = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stone"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_outline")
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.36, 0.3, 0.5, 1)
+shader_parameter/rim_color = Color(0.75, 0.62, 1, 1)
+shader_parameter/rim_strength = 0.45
+shader_parameter/rim_power = 3.2
+shader_parameter/emission_color = Color(0.24, 0.14, 0.45, 1)
+shader_parameter/emission_strength = 0.12
+shader_parameter/roughness_value = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_stone"]
+material = SubResource("ShaderMaterial_stone")
+size = Vector3(0.95, 0.96, 0.95)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crystal"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_outline")
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.68, 0.42, 0.98, 1)
+shader_parameter/rim_color = Color(0.95, 0.82, 1, 1)
+shader_parameter/rim_strength = 0.7
+shader_parameter/rim_power = 2.4
+shader_parameter/emission_color = Color(0.62, 0.32, 0.96, 1)
+shader_parameter/emission_strength = 0.9
+shader_parameter/roughness_value = 0.25
+
+[sub_resource type="PrismMesh" id="PrismMesh_spike"]
+material = SubResource("ShaderMaterial_crystal")
+size = Vector3(0.34, 0.52, 0.34)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wisp"]
+render_priority = 0
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.74, 0.96, 1, 1)
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/rim_strength = 1.1
+shader_parameter/rim_power = 2.0
+shader_parameter/emission_color = Color(0.55, 0.9, 1, 1)
+shader_parameter/emission_strength = 1.4
+shader_parameter/roughness_value = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_wisp"]
+material = SubResource("ShaderMaterial_wisp")
+radius = 0.27
+height = 0.54
+radial_segments = 16
+rings = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh_wisp_mini"]
+material = SubResource("ShaderMaterial_wisp")
+radius = 0.08
+height = 0.16
+radial_segments = 10
+rings = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hat"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_outline")
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.42, 0.24, 0.72, 1)
+shader_parameter/rim_color = Color(0.84, 0.68, 1, 1)
+shader_parameter/rim_strength = 0.45
+shader_parameter/rim_power = 3.2
+shader_parameter/emission_color = Color(0.2, 0.1, 0.4, 1)
+shader_parameter/emission_strength = 0.08
+shader_parameter/roughness_value = 0.58
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hat_brim"]
+material = SubResource("ShaderMaterial_hat")
+top_radius = 0.58
+bottom_radius = 0.64
+height = 0.075
+radial_segments = 22
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hat_lower"]
+material = SubResource("ShaderMaterial_hat")
+top_radius = 0.19
+bottom_radius = 0.35
+height = 0.36
+radial_segments = 18
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hat_tip"]
+material = SubResource("ShaderMaterial_hat")
+top_radius = 0.025
+bottom_radius = 0.19
+height = 0.42
+radial_segments = 16
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gold"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_outline")
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.98, 0.78, 0.22, 1)
+shader_parameter/rim_color = Color(1, 0.96, 0.72, 1)
+shader_parameter/rim_strength = 0.65
+shader_parameter/rim_power = 2.6
+shader_parameter/emission_color = Color(0.95, 0.72, 0.14, 1)
+shader_parameter/emission_strength = 0.35
+shader_parameter/roughness_value = 0.28
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hat_band"]
+material = SubResource("ShaderMaterial_gold")
+top_radius = 0.36
+bottom_radius = 0.38
+height = 0.095
+radial_segments = 18
+
+[sub_resource type="BoxMesh" id="BoxMesh_hat_buckle"]
+material = SubResource("ShaderMaterial_gold")
+size = Vector3(0.16, 0.14, 0.08)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hat_charm"]
+material = SubResource("ShaderMaterial_gold")
+radius = 0.075
+height = 0.15
+radial_segments = 12
+rings = 8
+
+[sub_resource type="QuadMesh" id="QuadMesh_face"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+transparency = 1
+albedo_color = Color(0.45, 0.95, 1, 0.75)
+emission_enabled = true
+emission = Color(0.4, 0.92, 1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+radius = 0.38
+height = 0.76
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_poof"]
+albedo_color = Color(0.95, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.78, 0.68, 1, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_poof"]
+material = SubResource("StandardMaterial3D_poof")
+radius = 0.14
+height = 0.28
+radial_segments = 8
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dust"]
+transparency = 1
+albedo_color = Color(0.92, 0.88, 0.8, 0.78)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_dust"]
+material = SubResource("StandardMaterial3D_dust")
+radius = 0.11
+height = 0.22
+radial_segments = 8
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slam"]
+transparency = 1
+albedo_color = Color(0.96, 0.66, 0.22, 0.85)
+emission_enabled = true
+emission = Color(0.96, 0.55, 0.18, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="TorusMesh" id="TorusMesh_slam"]
+material = SubResource("StandardMaterial3D_slam")
+inner_radius = 0.72
+outer_radius = 0.98
+rings = 24
+ring_segments = 12
+
+[sub_resource type="Animation" id="Animation_cast"]
+resource_name = "cast_magic"
+length = 0.28
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualRoot/FormJelly/WandPivot:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.18, 0.28),
+"transitions": PackedFloat32Array(1, 0.5, 2, 1),
+"update": 0,
+"values": [Vector3(0.25, 0, -0.2), Vector3(-0.35, 0, -0.25), Vector3(1.25, 0, -0.05), Vector3(0.25, 0, -0.2)]
+}
+
+[sub_resource type="Animation" id="Animation_victory"]
+resource_name = "victory_dance"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualRoot:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.35, 0.12), Vector3(0, 0, 0), Vector3(0, -0.35, -0.12), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualRoot/FormJelly/ArmLeft:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.1, 0, 0.2), Vector3(-2.6, 0, 0.4), Vector3(-2.1, 0, 0.2), Vector3(-2.6, 0, 0.4), Vector3(-2.1, 0, 0.2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualRoot/FormJelly/ArmRight:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.1, 0, -0.2), Vector3(-2.6, 0, -0.4), Vector3(-2.1, 0, -0.2), Vector3(-2.6, 0, -0.4), Vector3(-2.1, 0, -0.2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pip"]
+_data = {
+"cast_magic": SubResource("Animation_cast"),
+"victory_dance": SubResource("Animation_victory")
+}
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 53
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="SmallGapCheck" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SmallGapCheck"]
+shape = SubResource("SphereShape3D_gap")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="FaceQuad" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 1, 0, 0.45, 0.495)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_face")
+script = ExtResource("2_face")
+
+[node name="FormJelly" type="Node3D" parent="VisualRoot"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualRoot/FormJelly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("SphereMesh_jelly")
+
+[node name="ArmLeft" type="Node3D" parent="VisualRoot/FormJelly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.42, 0.08)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualRoot/FormJelly/ArmLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0.04)
+mesh = SubResource("SphereMesh_arm")
+
+[node name="ArmRight" type="Node3D" parent="VisualRoot/FormJelly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.42, 0.08)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualRoot/FormJelly/ArmRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0.04)
+mesh = SubResource("SphereMesh_arm")
+
+[node name="WandPivot" type="Node3D" parent="VisualRoot/FormJelly"]
+transform = Transform3D(0.980067, 0.198669, 0, -0.192495, 0.949609, -0.247404, -0.0491515, 0.242472, 0.968912, 0.68, 0.52, 0.18)
+
+[node name="Stick" type="MeshInstance3D" parent="VisualRoot/FormJelly/WandPivot"]
+mesh = SubResource("CylinderMesh_wand_stick")
+
+[node name="Orb" type="MeshInstance3D" parent="VisualRoot/FormJelly/WandPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("SphereMesh_wand_orb")
+
+[node name="FormStone" type="Node3D" parent="VisualRoot"]
+visible = false
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualRoot/FormStone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("BoxMesh_stone")
+
+[node name="ShoulderSpikeLeft" type="MeshInstance3D" parent="VisualRoot/FormStone"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, -0.56, 0.78, -0.05)
+mesh = SubResource("PrismMesh_spike")
+
+[node name="ShoulderSpikeRight" type="MeshInstance3D" parent="VisualRoot/FormStone"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 0.56, 0.78, -0.05)
+mesh = SubResource("PrismMesh_spike")
+
+[node name="FormWisp" type="Node3D" parent="VisualRoot"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualRoot/FormWisp"]
+mesh = SubResource("SphereMesh_wisp")
+
+[node name="OrbitWisps" type="Node3D" parent="VisualRoot/FormWisp"]
+
+[node name="MiniWisp1" type="MeshInstance3D" parent="VisualRoot/FormWisp/OrbitWisps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, -0.05, 0)
+mesh = SubResource("SphereMesh_wisp_mini")
+
+[node name="MiniWisp2" type="MeshInstance3D" parent="VisualRoot/FormWisp/OrbitWisps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.06, 0)
+mesh = SubResource("SphereMesh_wisp_mini")
+
+[node name="HatPivot" type="Node3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+
+[node name="HatBrim" type="MeshInstance3D" parent="VisualRoot/HatPivot"]
+mesh = SubResource("CylinderMesh_hat_brim")
+
+[node name="HatBand" type="MeshInstance3D" parent="VisualRoot/HatPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("CylinderMesh_hat_band")
+
+[node name="HatBuckle" type="MeshInstance3D" parent="VisualRoot/HatPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.36)
+mesh = SubResource("BoxMesh_hat_buckle")
+
+[node name="HatLower" type="MeshInstance3D" parent="VisualRoot/HatPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("CylinderMesh_hat_lower")
+
+[node name="HatTipPivot" type="Node3D" parent="VisualRoot/HatPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.968912, 0.247404, 0, -0.247404, 0.968912, 0, 0.38, 0)
+
+[node name="HatTipMesh" type="MeshInstance3D" parent="VisualRoot/HatPivot/HatTipPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("CylinderMesh_hat_tip")
+
+[node name="StarCharm" type="MeshInstance3D" parent="VisualRoot/HatPivot/HatTipPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("SphereMesh_hat_charm")
+
+[node name="CarryPoint" type="Marker3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+
+[node name="InteractArea" type="Area3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.72)
+collision_layer = 0
+collision_mask = 28
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualRoot/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="SparkBurst" type="MeshInstance3D" parent="VisualRoot"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 1.08)
+mesh = SubResource("SphereMesh_spark")
+
+[node name="TransformParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+emitting = false
+amount = 20
+lifetime = 0.38
+one_shot = true
+explosiveness = 0.9
+draw_pass_1 = SubResource("SphereMesh_poof")
+
+[node name="DustParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+emitting = false
+amount = 12
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.85
+draw_pass_1 = SubResource("SphereMesh_dust")
+
+[node name="SlamRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+visible = false
+mesh = SubResource("TorusMesh_slam")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_pip")
+}

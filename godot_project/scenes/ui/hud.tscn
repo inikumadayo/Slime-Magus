@@ -1,0 +1,976 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_portrait"]
+[ext_resource type="Script" path="res://scripts/ui/minimap_widget.gd" id="3_minimap"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait_card"]
+bg_color = Color(0.1, 0.09, 0.16, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.75, 0.3, 0.92)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.18, 0.12, 0.18, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.24, 0.86, 0.44, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mana_fill"]
+bg_color = Color(0.24, 0.78, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_ult"]
+bg_color = Color(0.22, 0.14, 0.34, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.82, 0.25, 0.96)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crit_vignette"]
+bg_color = Color(0.9, 0.08, 0.14, 0.04)
+border_width_left = 26
+border_width_top = 26
+border_width_right = 26
+border_width_bottom = 26
+border_color = Color(0.95, 0.1, 0.16, 0.48)
+shadow_color = Color(0.95, 0.06, 0.12, 0.42)
+shadow_size = 38
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mini_pill"]
+bg_color = Color(0.08, 0.08, 0.15, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.72, 0.84, 0.35)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jelly"]
+bg_color = Color(0.12, 0.52, 0.54, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.84, 0.34, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stone"]
+bg_color = Color(0.32, 0.22, 0.48, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.84, 0.34, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wisp"]
+bg_color = Color(0.16, 0.4, 0.62, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.84, 0.34, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_primary"]
+bg_color = Color(0.16, 0.15, 0.26, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.92, 0.96, 0.95)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_interact"]
+bg_color = Color(0.22, 0.17, 0.14, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.78, 0.28, 0.95)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.08, 0.07, 0.15, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.74, 0.3, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_fill"]
+bg_color = Color(0.92, 0.22, 0.28, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clear"]
+bg_color = Color(0.14, 0.12, 0.24, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.78, 0.26, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gameover"]
+bg_color = Color(0.2, 0.08, 0.12, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.32, 0.36, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause"]
+bg_color = Color(0.1, 0.1, 0.19, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54, 0.85, 0.96, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopLeft" type="MarginContainer" parent="."]
+offset_right = 270.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PortraitCard" type="PanelContainer" parent="TopLeft/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait_card")
+
+[node name="HBox" type="HBoxContainer" parent="TopLeft/VBox/PortraitCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Portrait" type="TextureRect" parent="TopLeft/VBox/PortraitCard/HBox"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("2_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="VBoxContainer" parent="TopLeft/VBox/PortraitCard/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="HeaderRow" type="HBoxContainer" parent="TopLeft/VBox/PortraitCard/HBox/Stats"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="TopLeft/VBox/PortraitCard/HBox/Stats/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
+theme_override_font_sizes/font_size = 15
+text = "PIP"
+
+[node name="FormTag" type="Label" parent="TopLeft/VBox/PortraitCard/HBox/Stats/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.95, 0.96, 1)
+theme_override_font_sizes/font_size = 12
+text = "JELLY"
+
+[node name="HPValue" type="Label" parent="TopLeft/VBox/PortraitCard/HBox/Stats/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.85, 0.96, 0.88, 0.92)
+theme_override_font_sizes/font_size = 13
+text = "5/5"
+horizontal_alignment = 2
+
+[node name="HPBar" type="ProgressBar" parent="TopLeft/VBox/PortraitCard/HBox/Stats"]
+custom_minimum_size = Vector2(150, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="ManaBar" type="ProgressBar" parent="TopLeft/VBox/PortraitCard/HBox/Stats"]
+custom_minimum_size = Vector2(150, 7)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mana_fill")
+max_value = 100.0
+value = 35.0
+show_percentage = false
+
+[node name="StarPill" type="PanelContainer" parent="TopLeft/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mini_pill")
+
+[node name="StarLabel" type="Label" parent="TopLeft/VBox/StarPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+text = "☆ ☆ ☆ (0/3)"
+
+[node name="StatsPill" type="PanelContainer" parent="TopLeft/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mini_pill")
+
+[node name="StatsLabel" type="Label" parent="TopLeft/VBox/StatsPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.72, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "Koin: 0   |   00:00.0"
+
+[node name="TopRight" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_bottom = 248.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+
+[node name="VBox" type="VBoxContainer" parent="TopRight"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="MiniHint" type="PanelContainer" parent="TopRight/VBox"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_mini_pill")
+
+[node name="Label" type="Label" parent="TopRight/VBox/MiniHint"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.9, 0.96, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "[Esc] Pause | [Tab] Buku | [P] Photo"
+horizontal_alignment = 1
+
+[node name="MinimapWidget" type="Control" parent="TopRight/VBox"]
+custom_minimum_size = Vector2(154, 174)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+script = ExtResource("3_minimap")
+
+[node name="TopCenter" type="CenterContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 16.0
+offset_right = 280.0
+offset_bottom = 144.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="TopCenter"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="RoomBannerPanel" type="PanelContainer" parent="TopCenter/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="RoomBannerLabel" type="Label" parent="TopCenter/VBox/RoomBannerPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 15
+text = "Zona 1"
+horizontal_alignment = 1
+
+[node name="BossBarPanel" type="PanelContainer" parent="TopCenter/VBox"]
+visible = false
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="VBox" type="VBoxContainer" parent="TopCenter/VBox/BossBarPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BossNameLabel" type="Label" parent="TopCenter/VBox/BossBarPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.58, 0.52, 1)
+theme_override_font_sizes/font_size = 13
+text = "ARCHMAGE PENJAGA MENARA"
+horizontal_alignment = 1
+
+[node name="BossHPBar" type="ProgressBar" parent="TopCenter/VBox/BossBarPanel/VBox"]
+custom_minimum_size = Vector2(420, 14)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_fill")
+max_value = 6.0
+value = 6.0
+show_percentage = false
+
+[node name="BossHintLabel" type="Label" parent="TopCenter/VBox/BossBarPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+theme_override_font_sizes/font_size = 13
+text = "FASE 1/3 • Pecahkan Perisai: Stone [2] + Ground Slam [Spasi]"
+horizontal_alignment = 1
+
+[node name="BottomCenter" type="VBoxContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -92.0
+offset_right = 260.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="FeedbackLabel" type="Label" parent="BottomCenter"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 1
+
+[node name="PromptPanel" type="PanelContainer" parent="BottomCenter"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="PromptLabel" type="Label" parent="BottomCenter/PromptPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "[E] Angkat"
+horizontal_alignment = 1
+
+[node name="BottomRight" type="MarginContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -335.0
+offset_top = -150.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="BottomRight"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="FormRow" type="HBoxContainer" parent="BottomRight/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="JellyBtn" type="PanelContainer" parent="BottomRight/VBox/FormRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jelly")
+
+[node name="Label" type="Label" parent="BottomRight/VBox/FormRow/JellyBtn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "1 JELLY"
+
+[node name="StoneBtn" type="PanelContainer" parent="BottomRight/VBox/FormRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stone")
+
+[node name="Label" type="Label" parent="BottomRight/VBox/FormRow/StoneBtn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "2 STONE"
+
+[node name="WispBtn" type="PanelContainer" parent="BottomRight/VBox/FormRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wisp")
+
+[node name="Label" type="Label" parent="BottomRight/VBox/FormRow/WispBtn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "3 WISP"
+
+[node name="ActionRow" type="HBoxContainer" parent="BottomRight/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="UltimateAction" type="PanelContainer" parent="BottomRight/VBox/ActionRow"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_ult")
+
+[node name="VBox" type="VBoxContainer" parent="BottomRight/VBox/ActionRow/UltimateAction"]
+layout_mode = 2
+alignment = 1
+
+[node name="Key" type="Label" parent="BottomRight/VBox/ActionRow/UltimateAction/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 11
+text = "[F]"
+horizontal_alignment = 1
+
+[node name="ActionName" type="Label" parent="BottomRight/VBox/ActionRow/UltimateAction/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "35%"
+horizontal_alignment = 1
+
+[node name="InteractAction" type="PanelContainer" parent="BottomRight/VBox/ActionRow"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_interact")
+
+[node name="VBox" type="VBoxContainer" parent="BottomRight/VBox/ActionRow/InteractAction"]
+layout_mode = 2
+alignment = 1
+
+[node name="Key" type="Label" parent="BottomRight/VBox/ActionRow/InteractAction/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 11
+text = "[E]"
+horizontal_alignment = 1
+
+[node name="ActionName" type="Label" parent="BottomRight/VBox/ActionRow/InteractAction/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "AKSI"
+horizontal_alignment = 1
+
+[node name="PrimaryAction" type="PanelContainer" parent="BottomRight/VBox/ActionRow"]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_action_primary")
+
+[node name="VBox" type="VBoxContainer" parent="BottomRight/VBox/ActionRow/PrimaryAction"]
+layout_mode = 2
+alignment = 1
+
+[node name="Key" type="Label" parent="BottomRight/VBox/ActionRow/PrimaryAction/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "[SPASI]"
+horizontal_alignment = 1
+
+[node name="ActionName" type="Label" parent="BottomRight/VBox/ActionRow/PrimaryAction/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "SIHIR"
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -175.0
+offset_right = 360.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait_card")
+
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.34, 1)
+theme_override_font_sizes/font_size = 17
+text = "Master Glim"
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "..."
+autowrap_mode = 3
+
+[node name="NextHint" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.42, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "[E / Spasi] Lanjut ▸"
+horizontal_alignment = 2
+
+[node name="CinematicBars" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="ColorRect" parent="CinematicBars"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 56.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 0.94)
+
+[node name="BottomBar" type="ColorRect" parent="CinematicBars"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.06, 0.94)
+
+[node name="CinematicLabel" type="Label" parent="CinematicBars/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.1, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PausePanel" type="PanelContainer" parent="PauseOverlay/CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause")
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/CenterContainer/PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "GAME DIJEDA"
+horizontal_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.88, 0.94, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "WASD: Gerak | Mouse/Scroll: Kamera
+1/2/3/Q: Ganti Wujud | Spasi: Sihir/Slam/Dash
+E: Angkat/Lempar/Tuas | V: Toggle Kamera"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+text = "Lanjutkan [Esc]"
+
+[node name="MuteButton" type="Button" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+text = "Audio: NYALA [M]"
+
+[node name="BGMRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/BGMRow"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "BGM"
+
+[node name="BGMSlider" type="HSlider" parent="PauseOverlay/CenterContainer/PausePanel/VBox/BGMRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.75
+
+[node name="BGMVal" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/BGMRow"]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "75%"
+horizontal_alignment = 2
+
+[node name="SFXRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/SFXRow"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="PauseOverlay/CenterContainer/PausePanel/VBox/SFXRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="SFXVal" type="Label" parent="PauseOverlay/CenterContainer/PausePanel/VBox/SFXRow"]
+custom_minimum_size = Vector2(42, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "85%"
+horizontal_alignment = 2
+
+[node name="RestartButton" type="Button" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+text = "Ulang Dungeon [R]"
+
+[node name="MenuButton" type="Button" parent="PauseOverlay/CenterContainer/PausePanel/VBox"]
+layout_mode = 2
+text = "Kembali ke Main Menu"
+
+[node name="GameOverOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.02, 0.04, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverPanel" type="PanelContainer" parent="GameOverOverlay/CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover")
+
+[node name="VBox" type="VBoxContainer" parent="GameOverOverlay/CenterContainer/GameOverPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="GameOverOverlay/CenterContainer/GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.46, 1)
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="GameOverOverlay/CenterContainer/GameOverPanel/VBox"]
+layout_mode = 2
+text = "Pip kehabisan HP di dalam dungeon."
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverOverlay/CenterContainer/GameOverPanel/VBox"]
+layout_mode = 2
+text = "Coba Lagi [R]"
+
+[node name="MenuButton" type="Button" parent="GameOverOverlay/CenterContainer/GameOverPanel/VBox"]
+layout_mode = 2
+text = "Kembali ke Main Menu"
+
+[node name="StageClearOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.05, 0.12, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="StageClearOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ClearPanel" type="PanelContainer" parent="StageClearOverlay/CenterContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_clear")
+
+[node name="VBox" type="VBoxContainer" parent="StageClearOverlay/CenterContainer/ClearPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="StageClearOverlay/CenterContainer/ClearPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.3, 1)
+theme_override_font_sizes/font_size = 34
+text = "STAGE CLEAR!"
+horizontal_alignment = 1
+
+[node name="StarRatingLabel" type="Label" parent="StageClearOverlay/CenterContainer/ClearPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.28, 1)
+theme_override_font_sizes/font_size = 36
+text = "★ ★ ★"
+horizontal_alignment = 1
+
+[node name="RankLabel" type="Label" parent="StageClearOverlay/CenterContainer/ClearPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.96, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "RANK S"
+horizontal_alignment = 1
+
+[node name="StatsSummaryLabel" type="Label" parent="StageClearOverlay/CenterContainer/ClearPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+text = "Waktu: 00:00.0   •   Koin: 0"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="StageClearOverlay/CenterContainer/ClearPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pip berhasil menaklukkan Menara Reruntuhan
+dan merebut kembali Kristal Sihir!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="StageClearOverlay/CenterContainer/ClearPanel/VBox"]
+layout_mode = 2
+text = "Main Lagi [R]"
+
+[node name="MenuButton" type="Button" parent="StageClearOverlay/CenterContainer/ClearPanel/VBox"]
+layout_mode = 2
+text = "Kembali ke Main Menu"
+
+[node name="CriticalVignette" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_crit_vignette")
+
+[node name="PhotoModeBar" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -124.0
+offset_right = 360.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="VBox" type="VBoxContainer" parent="PhotoModeBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Hint" type="Label" parent="PhotoModeBar/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+theme_override_font_sizes/font_size = 13
+text = "📷 SHOWCASE / PHOTO MODE  •  Seret Mouse Putar 360°  •  Scroll Zoom  •  [P / Esc] Tutup"
+horizontal_alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="PhotoModeBar/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="FormJelly" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Jelly [1]"
+
+[node name="FormStone" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Stone [2]"
+
+[node name="FormWisp" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Wisp [3]"
+
+[node name="Sep" type="VSeparator" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+
+[node name="MoodNormal" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Normal"
+
+[node name="MoodFocus" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Fokus"
+
+[node name="MoodEffort" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Usaha"
+
+[node name="MoodShock" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Kaget"
+
+[node name="MoodHappy" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Senang"
+
+[node name="ClosePhoto" type="Button" parent="PhotoModeBar/VBox/BtnRow"]
+layout_mode = 2
+text = "Tutup"

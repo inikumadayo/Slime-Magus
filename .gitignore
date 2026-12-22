@@ -1,0 +1,15 @@
+# Godot 4 auto-generated cache
+godot_project/.godot/
+.godot/
+
+# Binary exports & local backup archives (upload via GitHub Releases instead)
+build/
+*.zip
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log
