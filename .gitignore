@@ -4,6 +4,7 @@ godot_project/.godot/
 
 # Binary exports & local backup archives (upload via GitHub Releases instead)
 build/
+dist/
 *.zip
 
 # OS & editor temporary files

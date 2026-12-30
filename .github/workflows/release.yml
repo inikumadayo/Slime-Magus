@@ -1,0 +1,122 @@
+name: Build & Release Slime Magus
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag versi release (contoh: v2.0.0)"
+        required: true
+        type: string
+        default: "v2.0.0"
+      prerelease:
+        description: "Tandai sebagai pre-release"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  GODOT_RELEASE_NAME: "4.8-stable"
+  GODOT_TEMPLATE_DIR: "4.8.stable"
+  EXPORT_NAME: "SlimeMagus"
+
+jobs:
+  release-windows:
+    name: Export Windows x64 & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "RELEASE_TAG=${{ inputs.tag }}" >> "$GITHUB_ENV"
+          else
+            echo "RELEASE_TAG=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Cache Godot editor & export templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/godot-ci
+            ~/.local/share/godot/export_templates/4.8.stable
+          key: godot-4.8-stable-linux-x86_64-v1
+
+      - name: Install Godot 4.8-stable & Windows export templates
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$HOME/.cache/godot-ci/Godot_v${GODOT_RELEASE_NAME}_linux.x86_64"
+          TEMPLATE_PATH="$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}"
+
+          if [ ! -x "$GODOT_BIN" ]; then
+            mkdir -p "$HOME/.cache/godot-ci"
+            curl -sSL -o /tmp/godot.zip \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE_NAME}/Godot_v${GODOT_RELEASE_NAME}_linux.x86_64.zip"
+            unzip -q -o /tmp/godot.zip -d "$HOME/.cache/godot-ci"
+            chmod +x "$GODOT_BIN"
+            rm -f /tmp/godot.zip
+          fi
+
+          if [ ! -f "$TEMPLATE_PATH/windows_release_x86_64.exe" ]; then
+            mkdir -p "$TEMPLATE_PATH"
+            curl -sSL -o /tmp/export_templates.tpz \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE_NAME}/Godot_v${GODOT_RELEASE_NAME}_export_templates.tpz"
+            unzip -q -o /tmp/export_templates.tpz "templates/*" -d /tmp/godot_templates
+            mv /tmp/godot_templates/templates/* "$TEMPLATE_PATH/"
+            rm -rf /tmp/export_templates.tpz /tmp/godot_templates
+          fi
+
+          "$GODOT_BIN" --version
+          ls -lh "$TEMPLATE_PATH/windows_release_x86_64.exe"
+
+      - name: Import project assets (headless)
+        run: |
+          "$HOME/.cache/godot-ci/Godot_v${GODOT_RELEASE_NAME}_linux.x86_64" \
+            --headless --path godot_project --import --quit
+
+      - name: Export Windows Desktop release
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/build/windows"
+          "$HOME/.cache/godot-ci/Godot_v${GODOT_RELEASE_NAME}_linux.x86_64" \
+            --headless --path godot_project \
+            --export-release "Windows Desktop" "$GITHUB_WORKSPACE/build/windows/${EXPORT_NAME}.exe"
+          ls -lh "$GITHUB_WORKSPACE/build/windows"
+
+      - name: Package Windows build as ZIP
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          (cd "$GITHUB_WORKSPACE/build/windows" && zip -r "$GITHUB_WORKSPACE/dist/${EXPORT_NAME}-Windows-x64-${RELEASE_TAG}.zip" .)
+          ls -lh "$GITHUB_WORKSPACE/dist"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.EXPORT_NAME }}-Windows-x64-${{ env.RELEASE_TAG }}
+          path: dist/*.zip
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: Slime Magus ${{ env.RELEASE_TAG }}
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
+          generate_release_notes: true
+          files: dist/*.zip
+          body: |
+            ### Cara Menjalankan (Windows x64)
+            1. Unduh file **`SlimeMagus-Windows-x64-${{ env.RELEASE_TAG }}.zip`** di bagian **Assets**.
+            2. Ekstrak seluruh isi file ZIP ke dalam satu folder (pastikan `SlimeMagus.exe` dan `SlimeMagus.pck` tetap berdampingan).
+            3. Jalankan **`SlimeMagus.exe`**.
+
+            *Build ini dibuat otomatis oleh GitHub Actions menggunakan Godot 4.8-stable (`GL Compatibility`).*

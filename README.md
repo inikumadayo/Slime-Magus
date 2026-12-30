@@ -42,7 +42,8 @@ Kamu bermain sebagai **Pip**, seekor slime penyihir bertopi yang bertualang meny
 ---
 
 ## Cara Menjalankan
-* **Langsung Main (Windows Standalone):** Jalankan [build/SlimeMagus.exe](build/SlimeMagus.exe).
+* **Download Rilis Windows (Otomatis dari GitHub Actions):** Buka tab [**Releases**](https://github.com/inikumadayo/Slime-Magus/releases), unduh **`SlimeMagus-Windows-x64-<versi>.zip`**, ekstrak ke satu folder, lalu jalankan **`SlimeMagus.exe`**.
+* **Build Lokal (Windows Standalone):** Jalankan `build/SlimeMagus.exe` (jika sudah diekspor secara lokal).
 * **Via Godot Editor:** Buka **Godot 4.8** → **Import** → pilih `godot_project/project.godot`, lalu tekan **`F5`**.
 
 ## Dokumentasi & Kredit Aset 3D
